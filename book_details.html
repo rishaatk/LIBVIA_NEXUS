@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+
+{% block title %}{{ book.title }} · Admin · LIBVIA NEXUS{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <a href="{{ url_for('admin_books') }}">← Books</a>
+
+    <h1>{{ book.title }}</h1>
+
+    {% if book.cover_image %}
+        <img src="{{ book.cover_image }}" width="180" alt="{{ book.title }}">
+    {% endif %}
+
+    <p><b>ISBN:</b> {{ book.isbn or '-' }}</p>
+    <p><b>Publisher:</b> {{ book.publisher or '-' }}</p>
+    <p><b>Year:</b> {{ book.publication_year or '-' }}</p>
+    <p><b>Language:</b> {{ book.language or '-' }}</p>
+
+    <p>
+        {{ book.description or 'No description.' }}
+    </p>
+
+    <p>
+        <a class="btn" href="{{ url_for('add_book_copy', book_id=book.book_id) }}">
+            + Add Physical Copy
+        </a>
+    </p>
+
+    <h2>Copies ({{ copies|length }})</h2>
+
+    <table>
+        <tr>
+            <th>Serial</th>
+            <th>Status</th>
+            <th>Location</th>
+            <th>Action</th>
+        </tr>
+
+        {% for copy in copies %}
+
+        <tr>
+
+            <td>{{ copy.serial_number }}</td>
+
+            <td>{{ copy.status }}</td>
+
+            <td>
+                {% if copy.location %}
+                    {{ copy.location.section }}
+                    /
+                    {{ copy.location.rack }}
+                    /
+                    {{ copy.location.shelf }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+
+            <td>
+                <a href="{{ url_for('admin_copy_details', copy_id=copy.copy_id) }}">
+                    Details
+                </a>
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+            <td colspan="4">No physical copies.</td>
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</div>
+
+{% endblock %}

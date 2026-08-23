@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+
+{% block title %}Physical Copies · LIBVIA NEXUS{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <div class="section-title">
+        <div>
+            <span class="eyebrow">ADMIN</span>
+            <h1>Physical Copies</h1>
+            <p>Manage library copies and their availability.</p>
+        </div>
+    </div>
+
+    <div class="filter-links">
+        <a href="{{ url_for('admin_copies') }}">All</a>
+        <a href="{{ url_for('admin_copies', status='available') }}">Available</a>
+        <a href="{{ url_for('admin_copies', status='borrowed') }}">Borrowed</a>
+    </div>
+
+    <div class="table-wrap">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Book</th>
+                    <th>Serial</th>
+                    <th>Status</th>
+                    <th>Location</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                {% for copy in copies %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ copy.book.title }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ copy.serial_number }}
+                    </td>
+
+                    <td>
+                        {% if copy.status == 'available' %}
+
+                            <span class="status available">
+                                Available
+                            </span>
+
+                        {% elif copy.status == 'borrowed' %}
+
+                            <span class="status borrowed">
+                                Borrowed
+                            </span>
+
+                        {% else %}
+
+                            <span class="status">
+                                {{ copy.status }}
+                            </span>
+
+                        {% endif %}
+                    </td>
+
+                    <td>
+
+                        {% if copy.location %}
+
+                            {{ copy.location.section }}
+                            /
+                            {{ copy.location.rack }}
+                            /
+                            {{ copy.location.shelf }}
+
+                        {% else %}
+
+                            —
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="4">
+                        No copies found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

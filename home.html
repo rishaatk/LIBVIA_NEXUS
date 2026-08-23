@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}LIBVIA NEXUS{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="hero-content">
+        <span class="eyebrow">DIGITAL LIBRARY</span>
+        <h1>Discover your next book.</h1>
+        <p>Search, explore, borrow and manage books through LIBVIA NEXUS.</p>
+
+        <form action="{{ url_for('search') }}" method="get" class="search-form">
+            <input
+                type="search"
+                name="q"
+                placeholder="Search books, authors, ISBN..."
+                autocomplete="off"
+            >
+            <button type="submit">Search</button>
+        </form>
+    </div>
+</section>
+
+<section class="section">
+
+    <div class="section-title">
+        <div>
+            <span class="eyebrow">LIBRARY</span>
+            <h2>Explore Books</h2>
+        </div>
+
+        <a href="{{ url_for('catalog') }}" class="btn">View Catalog</a>
+    </div>
+
+    {% if books %}
+
+    <div class="book-grid">
+
+        {% for book in books %}
+
+        <article class="book-card">
+
+            <a href="{{ url_for('book_details', id=book.book_id) }}">
+
+                {% if book.cover_image or book.cover_url %}
+                    <img
+                        src="{{ book.cover_image or book.cover_url }}"
+                        alt="{{ book.title }}"
+                        loading="lazy"
+                    >
+                {% else %}
+                    <div class="cover-fallback">
+                        LIBVIA
+                        <strong>BOOK</strong>
+                    </div>
+                {% endif %}
+
+            </a>
+
+            <div class="book-card-info">
+
+                <h3>
+                    <a href="{{ url_for('book_details', id=book.book_id) }}">
+                        {{ book.title }}
+                    </a>
+                </h3>
+
+                <p>
+                    {{ book.authors|join(', ') if book.authors else 'Unknown author' }}
+                </p>
+
+            </div>
+
+        </article>
+
+        {% endfor %}
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+        <h2>No books available</h2>
+        <p>Search the library to discover books.</p>
+    </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}
